@@ -1,0 +1,537 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/actions/**",
+              "components/display/**",
+              "components/forms/**",
+              "components/icons/**",
+              "components/navigation/**",
+              "components/overlays/**",
+              "ui_kits/mobile-jkn/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Montserrat))/i]",
+        "message": "Font not provided by the design system. Available: Montserrat."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Alert'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|tipe|judul|pesan|children|key|ref|className|style|children)$/]",
+        "message": "<Alert> doesn't accept that prop. Declared props: className, style, tipe, judul, pesan, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Alert'] > JSXAttribute[name.name='tipe'] > Literal[value!=/^(?:sukses|bahaya|peringatan|info)$/]",
+        "message": "<Alert> tipe must be one of 'sukses' | 'bahaya' | 'peringatan' | 'info'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BadgeStatus'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|tipe|label|key|ref|className|style|children)$/]",
+        "message": "<BadgeStatus> doesn't accept that prop. Declared props: className, style, tipe, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BadgeStatus'] > JSXAttribute[name.name='tipe'] > Literal[value!=/^(?:sukses|bahaya|peringatan|info)$/]",
+        "message": "<BadgeStatus> tipe must be one of 'sukses' | 'bahaya' | 'peringatan' | 'info'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BottomNavigation'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|aktif|onPilih|key|ref|className|style|children)$/]",
+        "message": "<BottomNavigation> doesn't accept that prop. Declared props: className, style, aktif, onPilih."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BottomNavigation'] > JSXAttribute[name.name='aktif'] > Literal[value!=/^(?:beranda|kartu|faq|profil)$/]",
+        "message": "<BottomNavigation> aktif must be one of 'beranda' | 'kartu' | 'faq' | 'profil'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BottomSheet'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|judul|opsi|terpilih|onPilih|onTutup|labelTutup|children|key|ref|className|style|children)$/]",
+        "message": "<BottomSheet> doesn't accept that prop. Declared props: className, style, judul, opsi, terpilih, onPilih, onTutup, labelTutup, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|gaya|status|ikonTampil|ikon|onClick|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: className, style, label, gaya, status, ikonTampil, ikon, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='gaya'] > Literal[value!=/^(?:primary|secondary|danger|outline)$/]",
+        "message": "<Button> gaya must be one of 'primary' | 'secondary' | 'danger' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|pressed|disabled)$/]",
+        "message": "<Button> status must be one of 'default' | 'pressed' | 'disabled'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Dialog'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|tipe|judul|pesan|aksi|onAksi|children|key|ref|className|style|children)$/]",
+        "message": "<Dialog> doesn't accept that prop. Declared props: className, style, tipe, judul, pesan, aksi, onAksi, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Dialog'] > JSXAttribute[name.name='tipe'] > Literal[value!=/^(?:konfirmasi|informasi|bahaya)$/]",
+        "message": "<Dialog> tipe must be one of 'konfirmasi' | 'informasi' | 'bahaya'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DropdownField'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|isi|terisi|bantuan|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<DropdownField> doesn't accept that prop. Declared props: className, style, label, isi, terisi, bantuan, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DropdownField'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|fokus|error|disabled|hanya baca)$/]",
+        "message": "<DropdownField> status must be one of 'default' | 'fokus' | 'error' | 'disabled' | 'hanya baca'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IndikatorProgres'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|posisi|nilai|total|teks|key|ref|className|style|children)$/]",
+        "message": "<IndikatorProgres> doesn't accept that prop. Declared props: className, style, posisi, nilai, total, teks."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IndikatorProgres'] > JSXAttribute[name.name='posisi'] > Literal[value!=/^(?:awal|tengah|akhir)$/]",
+        "message": "<IndikatorProgres> posisi must be one of 'awal' | 'tengah' | 'akhir'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ItemNavigasiBawah'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|ikon|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<ItemNavigasiBawah> doesn't accept that prop. Declared props: className, style, label, ikon, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ItemNavigasiBawah'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|aktif)$/]",
+        "message": "<ItemNavigasiBawah> status must be one of 'default' | 'aktif'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KartuPeserta'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|nama|status|baris|children|key|ref|className|style|children)$/]",
+        "message": "<KartuPeserta> doesn't accept that prop. Declared props: className, style, nama, status, baris, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KartuPeserta'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:aktif|tidak aktif)$/]",
+        "message": "<KartuPeserta> status must be one of 'aktif' | 'tidak aktif'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Langkah'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|status|nomor|key|ref|className|style|children)$/]",
+        "message": "<Langkah> doesn't accept that prop. Declared props: className, style, label, status, nomor."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Langkah'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:selesai|aktif|menunggu|dibatalkan)$/]",
+        "message": "<Langkah> status must be one of 'selesai' | 'aktif' | 'menunggu' | 'dibatalkan'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MenuTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|ikon|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<MenuTile> doesn't accept that prop. Declared props: className, style, label, ikon, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MenuTile'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|pressed)$/]",
+        "message": "<MenuTile> status must be one of 'default' | 'pressed'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OpsiDaftar'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|keterangan|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<OpsiDaftar> doesn't accept that prop. Declared props: className, style, label, keterangan, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OpsiDaftar'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|terpilih)$/]",
+        "message": "<OpsiDaftar> status must be one of 'default' | 'terpilih'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OverlayMemuat'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|judul|pesan|key|ref|className|style|children)$/]",
+        "message": "<OverlayMemuat> doesn't accept that prop. Declared props: className, style, judul, pesan."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PilihanJawaban'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|opsi|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<PilihanJawaban> doesn't accept that prop. Declared props: className, style, opsi, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PilihanJawaban'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|terpilih|disabled)$/]",
+        "message": "<PilihanJawaban> status must be one of 'default' | 'terpilih' | 'disabled'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchField'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|isi|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<SearchField> doesn't accept that prop. Declared props: className, style, isi, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchField'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|fokus)$/]",
+        "message": "<SearchField> status must be one of 'default' | 'fokus'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StepperLayanan'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|langkah|key|ref|className|style|children)$/]",
+        "message": "<StepperLayanan> doesn't accept that prop. Declared props: className, style, langkah."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|isi|terisi|bantuan|status|onClick|key|ref|className|style|children)$/]",
+        "message": "<TextField> doesn't accept that prop. Declared props: className, style, label, isi, terisi, bantuan, status, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:default|fokus|error|disabled)$/]",
+        "message": "<TextField> status must be one of 'default' | 'fokus' | 'error' | 'disabled'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TombolBeranda'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|onClick|key|ref|className|style|children)$/]",
+        "message": "<TombolBeranda> doesn't accept that prop. Declared props: className, style, label, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TombolKembali'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|label|onClick|key|ref|className|style|children)$/]",
+        "message": "<TombolKembali> doesn't accept that prop. Declared props: className, style, label, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TopAppBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:className|style|judul|breadcrumb|jejak|onKembali|onBantuan|key|ref|className|style|children)$/]",
+        "message": "<TopAppBar> doesn't accept that prop. Declared props: className, style, judul, breadcrumb, jejak, onKembali, onBantuan."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TopAppBar'] > JSXAttribute[name.name='breadcrumb'] > Literal[value!=/^(?:ya|tidak)$/]",
+        "message": "<TopAppBar> breadcrumb must be one of 'ya' | 'tidak'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Alert": {
+        "replaces": []
+      },
+      "BadgeStatus": {
+        "replaces": []
+      },
+      "BottomNavigation": {
+        "replaces": []
+      },
+      "BottomSheet": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Dialog": {
+        "replaces": []
+      },
+      "DropdownField": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "IndikatorProgres": {
+        "replaces": []
+      },
+      "ItemNavigasiBawah": {
+        "replaces": []
+      },
+      "KartuPeserta": {
+        "replaces": []
+      },
+      "Langkah": {
+        "replaces": []
+      },
+      "MenuTile": {
+        "replaces": []
+      },
+      "OpsiDaftar": {
+        "replaces": []
+      },
+      "OverlayMemuat": {
+        "replaces": []
+      },
+      "PilihanJawaban": {
+        "replaces": []
+      },
+      "SearchField": {
+        "replaces": []
+      },
+      "StepperLayanan": {
+        "replaces": []
+      },
+      "TextField": {
+        "replaces": []
+      },
+      "TombolBeranda": {
+        "replaces": []
+      },
+      "TombolKembali": {
+        "replaces": []
+      },
+      "TopAppBar": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--2xl",
+      "--3xl",
+      "--amber-50",
+      "--amber-800",
+      "--bg-page",
+      "--bg-scrim",
+      "--bg-surface",
+      "--bg-surface-subtle",
+      "--blue-50",
+      "--blue-700",
+      "--blue-900",
+      "--blue-950",
+      "--border-default",
+      "--border-focus",
+      "--border-subtle",
+      "--bpjs-blue-50",
+      "--bpjs-blue-700",
+      "--bpjs-blue-800",
+      "--bpjs-blue-900",
+      "--bpjs-blue-950",
+      "--brand-primary",
+      "--brand-primary-pressed",
+      "--brand-primary-tint",
+      "--brand-secondary",
+      "--brand-secondary-pressed",
+      "--brand-secondary-tint",
+      "--content-w",
+      "--font-sans",
+      "--fs-body-l",
+      "--fs-body-m",
+      "--fs-caption",
+      "--fs-label",
+      "--fs-title-l",
+      "--fs-title-m",
+      "--fs-title-xl",
+      "--full",
+      "--fw-bold",
+      "--fw-regular",
+      "--green-50",
+      "--green-700",
+      "--green-800",
+      "--green-900",
+      "--green-950",
+      "--icon",
+      "--icon-circle",
+      "--icon-default",
+      "--icon-lg",
+      "--icon-md",
+      "--icon-on-brand",
+      "--lg",
+      "--lg-2",
+      "--lh",
+      "--line-height",
+      "--md",
+      "--md-2",
+      "--neutral-0",
+      "--neutral-100",
+      "--neutral-1000",
+      "--neutral-200",
+      "--neutral-400",
+      "--neutral-50",
+      "--neutral-600",
+      "--neutral-700",
+      "--neutral-900",
+      "--radius-full",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-sheet",
+      "--radius-sm",
+      "--red-50",
+      "--red-700",
+      "--red-900",
+      "--red-950",
+      "--screen-m",
+      "--screen-margin",
+      "--screen-w",
+      "--screen-width",
+      "--scrim-opacity",
+      "--size-body-l",
+      "--size-body-m",
+      "--size-caption",
+      "--size-label",
+      "--size-title-l",
+      "--size-title-m",
+      "--size-title-xl",
+      "--sm",
+      "--sm-2",
+      "--space-2xl",
+      "--space-3xl",
+      "--space-lg",
+      "--space-md",
+      "--space-sm",
+      "--space-xl",
+      "--space-xs",
+      "--state-disabled-bg",
+      "--state-disabled-text",
+      "--status-danger",
+      "--status-danger-pressed",
+      "--status-danger-tint",
+      "--status-success",
+      "--status-success-tint",
+      "--status-warning-tint",
+      "--stroke",
+      "--stroke-default",
+      "--stroke-f",
+      "--stroke-focus",
+      "--surface-card",
+      "--surface-page",
+      "--surface-scrim",
+      "--text-body",
+      "--text-brand",
+      "--text-danger",
+      "--text-link",
+      "--text-muted",
+      "--text-on-brand",
+      "--text-primary",
+      "--text-secondary",
+      "--text-success",
+      "--text-warning",
+      "--touch",
+      "--touch-min",
+      "--xl",
+      "--xs"
+    ],
+    "tokenKinds": {
+      "--2xl": "spacing",
+      "--3xl": "spacing",
+      "--amber-50": "color",
+      "--amber-800": "color",
+      "--bg-page": "color",
+      "--bg-scrim": "color",
+      "--bg-surface-subtle": "color",
+      "--bg-surface": "color",
+      "--blue-50": "color",
+      "--blue-700": "color",
+      "--blue-900": "color",
+      "--blue-950": "color",
+      "--border-default": "color",
+      "--border-focus": "color",
+      "--border-subtle": "color",
+      "--bpjs-blue-50": "color",
+      "--bpjs-blue-700": "color",
+      "--bpjs-blue-800": "color",
+      "--bpjs-blue-900": "color",
+      "--bpjs-blue-950": "color",
+      "--brand-primary-pressed": "color",
+      "--brand-primary-tint": "color",
+      "--brand-primary": "color",
+      "--brand-secondary-pressed": "color",
+      "--brand-secondary-tint": "color",
+      "--brand-secondary": "color",
+      "--full": "radius",
+      "--green-50": "color",
+      "--green-700": "color",
+      "--green-800": "color",
+      "--green-900": "color",
+      "--green-950": "color",
+      "--icon-default": "color",
+      "--icon-lg": "other",
+      "--icon-md": "other",
+      "--icon-on-brand": "color",
+      "--lg-2": "radius",
+      "--lg": "spacing",
+      "--line-height": "other",
+      "--md-2": "radius",
+      "--md": "spacing",
+      "--neutral-0": "color",
+      "--neutral-1000": "color",
+      "--neutral-100": "color",
+      "--neutral-200": "color",
+      "--neutral-400": "color",
+      "--neutral-50": "color",
+      "--neutral-600": "color",
+      "--neutral-700": "color",
+      "--neutral-900": "color",
+      "--red-50": "color",
+      "--red-700": "color",
+      "--red-900": "color",
+      "--red-950": "color",
+      "--screen-margin": "other",
+      "--screen-width": "other",
+      "--size-body-l": "other",
+      "--size-body-m": "other",
+      "--size-caption": "other",
+      "--size-label": "other",
+      "--size-title-l": "other",
+      "--size-title-m": "other",
+      "--size-title-xl": "other",
+      "--sm-2": "radius",
+      "--sm": "spacing",
+      "--state-disabled-bg": "color",
+      "--state-disabled-text": "color",
+      "--status-danger-pressed": "color",
+      "--status-danger-tint": "color",
+      "--status-danger": "color",
+      "--status-success-tint": "color",
+      "--status-success": "color",
+      "--status-warning-tint": "color",
+      "--stroke-default": "other",
+      "--stroke-focus": "other",
+      "--text-brand": "color",
+      "--text-danger": "color",
+      "--text-link": "color",
+      "--text-muted": "color",
+      "--text-on-brand": "color",
+      "--text-primary": "color",
+      "--text-secondary": "color",
+      "--text-success": "color",
+      "--text-warning": "color",
+      "--touch-min": "other",
+      "--xl": "spacing",
+      "--xs": "spacing",
+      "--font-sans": "font",
+      "--fs-caption": "color",
+      "--fs-body-m": "color",
+      "--fs-body-l": "color",
+      "--fs-label": "color",
+      "--fs-title-m": "color",
+      "--fs-title-l": "color",
+      "--fs-title-xl": "color",
+      "--lh": "color",
+      "--fw-regular": "font",
+      "--fw-bold": "font",
+      "--space-xs": "spacing",
+      "--space-sm": "spacing",
+      "--space-md": "spacing",
+      "--space-lg": "spacing",
+      "--space-xl": "spacing",
+      "--space-2xl": "spacing",
+      "--space-3xl": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-full": "radius",
+      "--radius-sheet": "radius",
+      "--touch": "color",
+      "--icon": "color",
+      "--icon-circle": "color",
+      "--screen-w": "color",
+      "--screen-m": "color",
+      "--content-w": "spacing",
+      "--stroke": "color",
+      "--stroke-f": "color",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--surface-scrim": "color",
+      "--scrim-opacity": "other",
+      "--text-body": "font"
+    },
+    "fontFamilies": [
+      "Montserrat"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+/* Unit-bearing aliases of the Figma Variables in fig-tokens.css (which are unitless).
+   Units are dp; in CSS 1px = 1dp. Prototype: 1 dp = 2.625 px @420dpi; 16.5 px = 1 mm. */
+:root{
+  /* Type — Typography collection. Single family, min 16, line-height 150% */
+  --font-sans:"Montserrat",system-ui,sans-serif;
+  --fs-caption:calc(var(--size-caption)*1px);
+  --fs-body-m:calc(var(--size-body-m)*1px);
+  --fs-body-l:calc(var(--size-body-l)*1px);
+  --fs-label:calc(var(--size-label)*1px);
+  --fs-title-m:calc(var(--size-title-m)*1px);
+  --fs-title-l:calc(var(--size-title-l)*1px);
+  --fs-title-xl:calc(var(--size-title-xl)*1px);
+  --lh:var(--line-height);
+  --fw-regular:400; /* @kind font */
+  --fw-bold:700; /* @kind font */
+
+  /* Spacing collection */
+  --space-xs:calc(var(--xs)*1px);
+  --space-sm:calc(var(--sm)*1px);
+  --space-md:calc(var(--md)*1px);
+  --space-lg:calc(var(--lg)*1px);
+  --space-xl:calc(var(--xl)*1px);
+  --space-2xl:calc(var(--2xl)*1px);
+  --space-3xl:calc(var(--3xl)*1px);
+
+  /* Radius collection */
+  --radius-sm:calc(var(--sm-2)*1px);
+  --radius-md:calc(var(--md-2)*1px);
+  --radius-lg:calc(var(--lg-2)*1px);
+  --radius-full:calc(var(--full)*1px);
+  --radius-sheet:24px;
+
+  /* Size collection */
+  --touch:calc(var(--touch-min)*1px);          /* 88 dp = 231 px = 14 mm */
+  --icon:calc(var(--icon-md)*1px);             /* 32 dp */
+  --icon-circle:calc(var(--icon-lg)*1px);      /* 48 dp */
+  --screen-w:calc(var(--screen-width)*1px);    /* 411 dp */
+  --screen-m:calc(var(--screen-margin)*1px);   /* 24 dp */
+  --content-w:363px;                           /* 411 − 2×24 */
+  --stroke:calc(var(--stroke-default)*1px);    /* 2 dp */
+  --stroke-f:calc(var(--stroke-focus)*1px);    /* 4 dp */
+
+  /* Semantic surfaces */
+  --surface-page:var(--bg-page);
+  --surface-card:var(--bg-surface);
+  --surface-scrim:var(--bg-scrim);
+  --scrim-opacity:0.6; /* @kind other */
+  --text-body:var(--text-primary);
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/mobile-jkn-redesign-design-system-9343b495-e7ef-4a3b-97c0-4e4a230426d0/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/mobile-jkn-redesign-design-system-9343b495-e7ef-4a3b-97c0-4e4a230426d0/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/mobile-jkn-redesign-design-system-9343b495-e7ef-4a3b-97c0-4e4a230426d0/tokens/semantic.css">
+  <link rel="stylesheet" href="_ds/mobile-jkn-redesign-design-system-9343b495-e7ef-4a3b-97c0-4e4a230426d0/tokens/base.css">
+  <link rel="stylesheet" href="_ds/mobile-jkn-redesign-design-system-9343b495-e7ef-4a3b-97c0-4e4a230426d0/styles.css">
+  <script src="_ds/mobile-jkn-redesign-design-system-9343b495-e7ef-4a3b-97c0-4e4a230426d0/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <style>body{margin:0;background:var(--bg-page);font-family:"Montserrat",system-ui,sans-serif;} a{color:#0B6CA3;} a:hover{color:#064A73;}</style>
+</helmet>
+<div style="position:absolute;inset:0;display:flex;align-items:{{ outerAlign }};justify-content:center;background:{{ outerBg }};overflow:auto;padding:{{ outerPad }};box-sizing:border-box;">
+<div data-screen-label="Beranda" style="position:relative;width:{{ scrW }};height:{{ scrH }};flex-shrink:0;overflow:hidden;border-radius:{{ scrR }};box-shadow:{{ scrShadow }};display:flex;flex-direction:column;background:var(--bg-page);font-family:var(--font-sans);">
+<div style="height:32px;flex-shrink:0;background:#0B6CA3;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;color:#FFFFFF;font:600 14px/1 var(--font-sans);">
+    <span>09.41</span>
+    <span style="display:flex;align-items:center;gap:6px;">
+      <svg width="16" height="14" viewBox="0 0 16 14" style="display:block;"><path d="M15 1v12H1z" fill="#FFFFFF"></path></svg>
+      <svg width="16" height="13" viewBox="0 0 16 13" style="display:block;"><path d="M8 12.5L0.6 4.2a10.6 10.6 0 0 1 14.8 0z" fill="#FFFFFF"></path></svg>
+      <svg width="22" height="12" viewBox="0 0 22 12" style="display:block;"><rect x="0.75" y="0.75" width="18" height="10.5" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="1.5"></rect><rect x="2.75" y="2.75" width="12" height="6.5" rx="1" fill="#FFFFFF"></rect><rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="#FFFFFF"></rect></svg>
+    </span>
+
+  </div>
+        <div style="flex-shrink:0;background:#0B6CA3;padding:8px 24px 12px;display:flex;align-items:center;gap:12px;">
+        <span style="width:48px;height:48px;border-radius:14px;background:var(--bg-surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <img src="assets/logo-mobile-jkn-launcher.png" alt="Logo Mobile JKN" style="width:40px;height:40px;border-radius:10px;"></img>
+        </span>
+        <span style="flex:1;font-size:18px;line-height:1.5;font-weight:700;color:var(--text-on-brand);">Mobile JKN</span>
+        <button type="button" onClick="{{ bantuan }}" style="min-width:88px;height:88px;margin:-24px -12px -24px 0;padding:0 12px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:var(--font-sans);" style-active="opacity:0.8;">
+          <span style="height:40px;padding:0 12px 0 16px;border-radius:999px;background:rgba(255,255,255,0.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,0.7);display:flex;align-items:center;gap:6px;font:600 16px/1 var(--font-sans);color:#FFFFFF;">Bantuan<span style="font-size:20px;line-height:1;">›</span></span>
+        </button>
+      </div>
+  <div style="flex:1;min-height:0;position:relative;">
+  <div ref="{{ scrollRef }}" onScroll="{{ onScroll }}" style="position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;">
+
+    <header data-ann="" style="position:relative;overflow:hidden;flex-shrink:0;background:linear-gradient(180deg, #0B6CA3 0%, #0B6CA3 12%, #075A8C 50%, #0B7A3E 115%);padding:0 24px 38px;display:flex;flex-direction:column;gap:16px;border-radius:0 0 32px 32px;">
+      <span style="position:absolute;width:220px;height:220px;right:-90px;top:6px;border-radius:999px;background:rgba(255,255,255,0.10);"></span>
+      <span style="position:absolute;width:140px;height:140px;right:40px;top:70px;border-radius:999px;background:rgba(46,190,110,0.30);"></span>
+      <span style="position:absolute;width:180px;height:180px;left:-90px;bottom:-110px;border-radius:999px;background:rgba(255,255,255,0.08);"></span>
+      <span style="position:absolute;width:16px;height:16px;right:150px;top:34px;border-radius:999px;background:rgba(255,255,255,0.35);"></span>
+      <span style="position:absolute;width:10px;height:10px;right:96px;top:150px;border-radius:999px;background:#7FE0A8;"></span>
+      <div style="position:relative;display:flex;flex-direction:column;gap:0;">
+        <span style="font-size:18px;line-height:1.5;color:var(--text-on-brand);">{{ salam }},</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h1 style="margin:0;font-size:28px;line-height:1.3;font-weight:700;color:var(--text-on-brand);">{{ nama }}</h1>
+          <span style="display:flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:999px;background:var(--bg-surface);">
+            <span style="width:16px;height:16px;border-radius:999px;background:var(--status-success);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:11px;font-weight:700;line-height:1;">✓</span>
+            <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-success);">Aktif</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div style="position:relative;margin-top:-30px;padding:0 24px;display:flex;flex-direction:column;">
+      <x-import component-from-global-scope="MobileJKNRedesignDesignSystem_9343b4.SearchField" isi="Apa yang Anda butuhkan?" onClick="{{ cari }}" dc-props="{{ searchProps }}" style="width:100%;" hint-size="100%,60px"></x-import>
+    </div>
+
+    <main style="padding:8px 24px 28px;display:flex;flex-direction:column;gap:12px;">
+      <section data-ann="" style="position:relative;overflow:hidden;width:100%;border-radius:20px;background:#FFFFFF;box-shadow:0 6px 18px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
+        <span style="position:absolute;width:140px;height:140px;right:-50px;top:-60px;border-radius:999px;background:#E6F4EC;"></span>
+        <div style="position:relative;display:flex;align-items:center;gap:14px;">
+          <span style="width:64px;height:64px;border-radius:18px;background:#E3F1FA;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonAntrean.svg" alt="" style="width:48px;height:48px;display:block;"></img></span>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:18px;line-height:1.4;font-weight:700;color:var(--text-primary);">Antrean Online</span>
+            <span style="font-size:16px;line-height:1.45;color:var(--text-secondary);">Datang sesuai giliran, tanpa antre lama.</span>
+          </div>
+        </div>
+        <button type="button" onClick="{{ antrean }}" style="position:relative;width:100%;height:60px;border:none;border-radius:999px;background:#0B6CA3;box-shadow:0 4px 12px rgba(11,108,163,0.30);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px;font:700 18px/1 var(--font-sans);color:#FFFFFF;cursor:pointer;box-sizing:border-box;" style-active="background:#064A73;">
+          Ambil Antrean
+          <span style="width:44px;height:44px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" style="display:block;"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0B6CA3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </button>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;">
+          <button type="button" onClick="{{ pendaftaran }}" style="min-height:132px;border:none;border-radius:20px;background:#FFFFFF;box-shadow:0 4px 14px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 2px 12px;box-sizing:border-box;cursor:pointer;font-family:var(--font-sans);" style-active="background:#E3F1FA;box-shadow:inset 0 0 0 2px #0B6CA3;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#E3F1FA;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonAntrean.svg" alt="" style="width:44px;height:44px;display:block;"></img></span>
+              <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-primary);text-align:center;text-wrap:balance;">Pendaftaran Pelayanan</span>
+            </button>
+          <button type="button" onClick="{{ infoPeserta }}" style="min-height:132px;border:none;border-radius:20px;background:#FFFFFF;box-shadow:0 4px 14px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 2px 12px;box-sizing:border-box;cursor:pointer;font-family:var(--font-sans);" style-active="background:#E3F1FA;box-shadow:inset 0 0 0 2px #0B6CA3;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#E3F1FA;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonPeserta.svg" alt="" style="width:44px;height:44px;display:block;"></img></span>
+              <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-primary);text-align:center;text-wrap:balance;">Info Peserta</span>
+            </button>
+          <button type="button" onClick="{{ program }}" style="min-height:132px;border:none;border-radius:20px;background:#FFFFFF;box-shadow:0 4px 14px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 2px 12px;box-sizing:border-box;cursor:pointer;font-family:var(--font-sans);" style-active="background:#E3F1FA;box-shadow:inset 0 0 0 2px #0B6CA3;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#E3F1FA;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonProgram.svg" alt="" style="width:44px;height:44px;display:block;"></img></span>
+              <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-primary);text-align:center;text-wrap:balance;">Info Program JKN</span>
+            </button>
+          <button type="button" onClick="{{ telehealth }}" style="min-height:132px;border:none;border-radius:20px;background:#FFFFFF;box-shadow:0 4px 14px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 2px 12px;box-sizing:border-box;cursor:pointer;font-family:var(--font-sans);" style-active="background:#E3F1FA;box-shadow:inset 0 0 0 2px #0B6CA3;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#E3F1FA;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonTelehealth.svg" alt="" style="width:44px;height:44px;display:block;"></img></span>
+              <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-primary);text-align:center;text-wrap:balance;">Telehealth</span>
+            </button>
+          <button type="button" onClick="{{ skrining }}" style="min-height:132px;border:none;border-radius:20px;background:#FFFFFF;box-shadow:0 4px 14px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 2px 12px;box-sizing:border-box;cursor:pointer;font-family:var(--font-sans);" style-active="background:#E3F1FA;box-shadow:inset 0 0 0 2px #0B6CA3;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#E3F1FA;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonSkrining.svg" alt="" style="width:44px;height:44px;display:block;"></img></span>
+              <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-primary);text-align:center;text-wrap:balance;">Skrining Kesehatan</span>
+            </button>
+          <button type="button" onClick="{{ menuLainnya }}" style="min-height:132px;border:none;border-radius:20px;background:#FFFFFF;box-shadow:0 4px 14px rgba(6,74,115,0.12), inset 0 0 0 2px #C7E2F3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 2px 12px;box-sizing:border-box;cursor:pointer;font-family:var(--font-sans);" style-active="background:#E3F1FA;box-shadow:inset 0 0 0 2px #0B6CA3;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#E6F4EC;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="figma-ikon/IkonLainnya.svg" alt="" style="width:44px;height:44px;display:block;"></img></span>
+              <span style="font-size:16px;line-height:1.5;font-weight:700;color:var(--text-primary);text-align:center;text-wrap:balance;">Menu Lainnya</span>
+            </button>
+        </div>
+      </section>
+
+      <section data-ann="" ref="{{ infoRef }}" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <h2 style="margin:0;font-size:20px;line-height:1.5;font-weight:700;color:var(--text-primary);">Informasi</h2>
+          <div style="display:flex;gap:0;">
+            <button type="button" aria-label="Sebelumnya" onClick="{{ prev }}" style="width:88px;height:88px;margin:-22px 0;border:none;background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;" style-active="opacity:0.7;"><span style="width:48px;height:48px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #C7E2F3;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" style="display:block;"><path d="M15 5l-7 7 7 7" fill="none" stroke="#0B6CA3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
+            <button type="button" aria-label="Berikutnya" onClick="{{ next }}" style="width:88px;height:88px;margin:-22px 0;border:none;background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;" style-active="opacity:0.7;"><span style="width:48px;height:48px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #C7E2F3;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" style="display:block;"><path d="M9 5l7 7-7 7" fill="none" stroke="#0B6CA3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
+          </div>
+        </div>
+        <div style="overflow:hidden;border-radius:20px;box-shadow:0 4px 14px rgba(6,74,115,0.10);">
+          <div style="display:flex;transform:translateX({{ slideX }});transition:transform 320ms ease;">
+            <sc-for list="{{ slides }}" as="s" hint-placeholder-count="5">
+              <button type="button" onClick="{{ s.onClick }}" style="flex:0 0 100%;border:none;padding:0;background:#FFFFFF;border-radius:20px;overflow:hidden;cursor:pointer;" style-active="opacity:0.85;">
+                <div style="width:100%;aspect-ratio:16 / 9;position:relative;overflow:hidden;">
+                  <image-slot id="{{ s.id }}" src="{{ s.src }}" shape="rect" fit="contain" placeholder="Gambar informasi" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:6px;">
+          <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+            <span style="height:8px;width:{{ d.w }};border-radius:999px;background:{{ d.c }};transition:width 200ms;"></span>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </div>
+ <span style="position:absolute;right:3px;top:{{ thumbTop }};width:5px;height:{{ thumbH }};border-radius:999px;background:rgba(27,31,35,0.35);opacity:{{ thumbOp }};transition:opacity 300ms;pointer-events:none;"></span>
+  </div>
+
+  <div style="flex-shrink:0;overflow:hidden;height:{{ hintH }};transition:height 250ms;background:#E3F1FA;">
+    <div style="height:40px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;line-height:1.5;font-weight:600;color:#064A73;">
+      <svg width="20" height="20" viewBox="0 0 24 24" style="display:block;"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="#064A73" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      Gulir ke bawah untuk melihat Informasi
+    </div>
+  </div>
+  <nav style="width:100%;flex-shrink:0;background:var(--bg-surface);border-top:2px solid var(--border-subtle);display:flex;padding:0;box-sizing:border-box;">
+    <button type="button" onClick="{{ nav_beranda.onClick }}" style="flex:1;min-width:0;min-height:88px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;cursor:pointer;font-family:var(--font-sans);" style-active="opacity:0.7;">
+      <span style="width:64px;height:36px;border-radius:999px;background:{{ nav_beranda.pill }};display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ nav_beranda.ic }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>
+      <span style="font-size:16px;line-height:1.5;font-weight:{{ nav_beranda.fw }};color:{{ nav_beranda.c }};">Beranda</span>
+    </button>
+    <button type="button" onClick="{{ nav_berita.onClick }}" style="flex:1;min-width:0;min-height:88px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;cursor:pointer;font-family:var(--font-sans);" style-active="opacity:0.7;">
+      <span style="width:64px;height:36px;border-radius:999px;background:{{ nav_berita.pill }};display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ nav_berita.ic }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M4 5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"></path><path d="M17 9h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"></path><path d="M8 8h5M8 12h5M8 16h3"></path></svg></span>
+      <span style="font-size:16px;line-height:1.5;font-weight:{{ nav_berita.fw }};color:{{ nav_berita.c }};">Berita</span>
+    </button>
+    <button type="button" onClick="{{ nav_kartu.onClick }}" style="flex:1;min-width:0;min-height:88px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;cursor:pointer;font-family:var(--font-sans);" style-active="opacity:0.7;">
+      <span style="width:64px;height:36px;border-radius:999px;background:{{ nav_kartu.pill }};display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ nav_kartu.ic }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M2.5 10h19M6.5 15h4"></path></svg></span>
+      <span style="font-size:16px;line-height:1.5;font-weight:{{ nav_kartu.fw }};color:{{ nav_kartu.c }};">Kartu</span>
+    </button>
+    <button type="button" onClick="{{ nav_faq.onClick }}" style="flex:1;min-width:0;min-height:88px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;cursor:pointer;font-family:var(--font-sans);" style-active="opacity:0.7;">
+      <span style="width:64px;height:36px;border-radius:999px;background:{{ nav_faq.pill }};display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ nav_faq.ic }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.6-2.7 2.6"></path><path d="M12 17h.01"></path></svg></span>
+      <span style="font-size:16px;line-height:1.5;font-weight:{{ nav_faq.fw }};color:{{ nav_faq.c }};">FAQ</span>
+    </button>
+    <button type="button" onClick="{{ nav_profil.onClick }}" style="flex:1;min-width:0;min-height:88px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;cursor:pointer;font-family:var(--font-sans);" style-active="opacity:0.7;">
+      <span style="width:64px;height:36px;border-radius:999px;background:{{ nav_profil.pill }};display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ nav_profil.ic }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></span>
+      <span style="font-size:16px;line-height:1.5;font-weight:{{ nav_profil.fw }};color:{{ nav_profil.c }};">Profil</span>
+    </button>
+  </nav>
+  <div style="height:24px;flex-shrink:0;background:var(--bg-surface);display:flex;align-items:center;justify-content:center;"><span style="width:108px;height:4px;border-radius:999px;background:#1B1F23;"></span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 459, &quot;height&quot;: 962}, &quot;nama&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Siti Rahayu&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;navAktif&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;beranda&quot;, &quot;berita&quot;, &quot;kartu&quot;, &quot;faq&quot;, &quot;profil&quot;], &quot;default&quot;: &quot;beranda&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;embedded&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;boolean&quot;}, &quot;onBantuan&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onBerita&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onCari&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onAntrean&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onPendaftaran&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onInfoPeserta&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onProgram&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onTelehealth&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onSkrining&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onMenuLainnya&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}, &quot;onNav&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;(id: string) =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { slide: 0, thumbTop: 0, thumbH: 0, thumbOn: false, scrolled: false };
+  infoRef = React.createRef();
+  scrollRef = React.createRef();
+  componentDidMount() { setTimeout(() => this.measure(false), 300); }
+  componentWillUnmount() { clearTimeout(this.ht); }
+  measure(show) {
+    const el = this.scrollRef.current; if (!el) return;
+    const { scrollTop: t, scrollHeight: sh, clientHeight: ch } = el;
+    if (sh <= ch + 1) return this.setState({ thumbH: 0 });
+    const h = Math.max(40, ch * ch / sh), top = (ch - h) * t / (sh - ch);
+    this.setState({ thumbTop: top, thumbH: h, thumbOn: show, scrolled: t > 60 });
+    if (show) { clearTimeout(this.ht); this.ht = setTimeout(() => this.setState({ thumbOn: false }), 900); }
+  }
+  renderVals() {
+    const p = this.props, s = this.state, noop = () => {};
+    const hr = new Date().getHours();
+    const salam = hr < 11 ? 'Selamat pagi' : hr < 15 ? 'Selamat siang' : hr < 18 ? 'Selamat sore' : 'Selamat malam';
+    const nav = p.onNav || noop, aktif = p.navAktif ?? 'beranda';
+    const SL = [
+      { id: 'berita-2', src: 'assets/berita/autodebit.png', judul: 'Autodebit Iuran JKN-KIS: Anti Ribet dan Makin Praktis', kat: 'Iuran' },
+      { id: 'berita-3', src: 'assets/berita/rehab.png', judul: 'Program REHAB: Bayar Tunggakan Iuran secara Bertahap', kat: 'Iuran' },
+      { id: 'berita-4', src: 'assets/berita/janji-layanan-fktp.png', judul: 'Janji Layanan JKN di Fasilitas Kesehatan Tingkat Pertama', kat: 'Layanan' },
+      { id: 'berita-6', src: 'assets/berita/pandawa.png', judul: 'Dirumah Aja dengan PANDAWA', kat: 'Layanan' },
+      { id: 'berita-5', src: 'assets/berita/janji-layanan-fkrtl.png', judul: 'Janji Layanan JKN di Rumah Sakit Rujukan', kat: 'Layanan' },
+    ].map((x) => ({ ...x, onClick: p.onBerita || noop }));
+    const go = (d) => this.setState((st) => ({ slide: (st.slide + d + SL.length) % SL.length }));
+    const NAV = [['beranda', 'Beranda', 'home_icon'], ['berita', 'Berita', 'artikel'], ['kartu', 'Kartu', 'kartu'], ['faq', 'FAQ', 'faq'], ['profil', 'Profil', 'user_icon']];
+    const navSrc = { beranda: 'assets/nav/beranda_aktif.png' };
+    const img = 'uploads/MobileJKN_4.18.0_aset_UI/images/';
+    return {
+      salam, nama: p.nama ?? 'Siti Rahayu',
+      outerAlign: p.embedded ? 'stretch' : 'flex-start', outerBg: p.embedded ? 'transparent' : '#C9CED3', outerPad: p.embedded ? '0' : '24px',
+      scrW: p.embedded ? '100%' : '411px', scrH: p.embedded ? '100%' : '914px', scrR: p.embedded ? '0' : '24px', scrShadow: p.embedded ? 'none' : '0 0 0 2px #8A9199',
+      scrollRef: this.scrollRef, infoRef: this.infoRef, hintH: s.scrolled ? '0px' : '40px',
+      toInfo: () => { const el = this.scrollRef.current, t = this.infoRef.current; if (el && t) el.scrollTo({ top: t.offsetTop - 16, behavior: 'smooth' }); }, onScroll: () => this.measure(true),
+      thumbTop: s.thumbTop + 'px', thumbH: s.thumbH + 'px', thumbOp: s.thumbOn && s.thumbH ? 1 : 0,
+      cari: p.onCari || noop, bantuan: p.onBantuan || noop, antrean: p.onAntrean || noop,
+      searchProps: { style: { width: '100%', minHeight: 88, borderRadius: 999, fontSize: 16, padding: '0 20px', boxShadow: '0 6px 20px rgba(6,74,115,0.16), inset 0 0 0 2px var(--border-default)' } },
+      pendaftaran: p.onPendaftaran || p.onAntrean || noop, infoPeserta: p.onInfoPeserta || noop, program: p.onProgram || noop, telehealth: p.onTelehealth || noop, skrining: p.onSkrining || noop, menuLainnya: p.onMenuLainnya || noop,
+      slides: SL, slideX: `-${s.slide * 100}%`,
+      dots: SL.map((_, i) => ({ w: i === s.slide ? '24px' : '8px', c: i === s.slide ? '#0B6CA3' : '#8A9199' })),
+      prev: () => go(-1), next: () => go(1),
+      ...Object.fromEntries(NAV.map(([id, label, f]) => {
+        const on = id === aktif;
+        return ['nav_' + id, { label, src: on ? (navSrc[id] || `${img}${f}_blue.png`) : `${img}${f}_grey.png`, onClick: () => nav(id), c: on ? '#0B6CA3' : '#5C646C', fw: on ? 700 : 500, pill: on ? '#0B6CA3' : 'transparent', ic: on ? '#FFFFFF' : '#5C646C' }];
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

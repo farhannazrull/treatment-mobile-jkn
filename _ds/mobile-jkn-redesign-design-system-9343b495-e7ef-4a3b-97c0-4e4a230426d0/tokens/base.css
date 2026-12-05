@@ -1,0 +1,5 @@
+html,body{margin:0}
+body{font-family:var(--font-sans);font-size:var(--fs-body-m);line-height:var(--lh);color:var(--text-primary);background:var(--bg-page);-webkit-font-smoothing:antialiased}
+a{color:var(--text-link);text-decoration:underline;font-weight:700}
+a:hover{color:var(--brand-primary-pressed)}
+*{box-sizing:border-box}
