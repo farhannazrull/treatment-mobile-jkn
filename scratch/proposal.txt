@@ -1,0 +1,93 @@
+Halaman/Komponen
+yang Diamati
+No 	Pertanyaan
+Hipertensi, Stroke, dan
+Penyakit 	Jantung
+Iskemik
+1 Apakah anda pernah dinyatakan menderita penyakit
+Hipertensi (tekanan darah tinggi) dan/atau Diabetes
+Melitus (kencing manis)?
+2 Apakah anda pernah dinyatakan menderita penyakit
+Kardiovaskular (Stroke, Jantung, Pembuluh Darah dan
+penyakit Ginjal)?
+3 Apakah anda mempunyai keluarga inti (ayah, ibu, saudara
+kandung) yang menderita penyakit tidak menular?
+4 Apakah anda sedang/mempunyai riwayat merokok?
+5 Apakah anda sedang/pernah mengkonsumsi minuman
+beralkohol?
+6 Apakah anda terpapar asap rokok dalam waktu 1 bulan
+terakhir?
+Diabetes Mellitus 	1 Apakah anda menderita Hipertensi (Tekanan darah tinggi)?
+Kanker Payudara 	1 Apakah ada pembengkakan pada kulit payudara?
+2 Apakah warna kulit payudara kemerahan, keriput atau
+borok atau bengkak?
+3 Apakah ada benjolan pada ketiak atau bengkak pada
+lengan atas?
+4 Apakah sering merasa nyeri tulang rusuk dan sesak nafas?
+5 Apakah sering keluar cairan dari puting susu? (cairan selain
+air susu apabila menyusui)
+Kanker Serviks 	1 Apakah pernah melakukan hubungan/kontak seksual?
+Kanker Paru 	1 Apakah anda mempunyai riwayat keluarga inti (ayah, ibu
+atau saudara kandung) menderita Kanker Paru?
+2 Apakah anda sedang/mempunyai riwayat merokok kurang
+dari atau sama dengan 10 tahun?
+
+-- 1 of 3 --
+
+3 Apakah anda mengalami batuk kronis (batuk terus
+menerus lebih dari 3 minggu)?
+Kanker Kolorektal 	1 Apakah anda mempunyai riwayat keluarga inti (ayah, ibu
+atau saudara kandung) menderita polip/kanker di usus
+atau saluran pencernaan?
+Thalasemia 	1 Apakah keluarga inti (ayah, ibu, saudara kandung) anda
+pernah di diagnosis/dinyatakan oleh dokter menderita
+penyakit Talasemia atau menjalani transfusi darah rutin?
+2 Apakah keluarga inti (ayah, ibu, saudara kandung) anda
+pernah di diagnosis/dinyatakan oleh dokter sebagai
+pembawa sifat Talasemia?
+Penyakit 	Paru
+Obstruktif 	Kronis
+(PPOK)
+1 Apakah anda sedang/mempunyai riwayat merokok?
+2 Apakah anda memiliki riwayat penyakit infeksi saluran
+napas bawah berulang?
+3 Apakah anda terpapar polusi (di dalam ruangan/di luar
+ruangan) dan polusi di tempat kerja?
+Tuberkulosis 	1 Apakah anda pernah memiliki riwayat kontak serumah
+dengan pasien/penderita Tuberkulosis (TBC)?
+2 Apakah anda pernah dinyatakan menderita penyakit
+Diabetes Melitus/kencing manis?
+3 Apakah anda penderita HIV (ODHIV)?
+4 Apakah anda sedang mengalami batuk lebih dari 2
+minggu?
+Hepatitis B 	1 Apakah anda saat ini hamil?
+2 Apakah anda pernah memiliki riwayat Pemeriksaan HbsAg
+dengan hasil reaktif/positif?
+3 Apakah anda memiliki anggota keluarga inti sedarah
+(sekandung) yang mengidap Hepatitis B?
+4 Apakah anda pernah melakukan hubungan seksual
+berisiko tanpa pengaman (kondom) dengan pasangan yang
+tidak diketahui mengidap hepatitis B?
+5 Apakah ada riwayat menerima transfusi darah?
+
+-- 2 of 3 --
+
+6 Apakah anda sedang atau memiliki riwayat menjalani cuci
+darah/hemodialisa?
+7 Apakah anda pengguna/riwayat pengguna narkotika,
+psikotropika, dan bahan adiktif lainnya (NAPZA) suntik?
+8 Apakah anda mengidap HIV positif?
+Hepatitis C 	1 Apakah anda pernah melakukan hubungan seksual
+berisiko tanpa pengaman (kondom) dengan pasangan yang
+tidak diketahui mengidap hepatitis C?
+2 Apakah ada riwayat menerima transfusi darah?
+3 Apakah anda pengguna/riwayat pengguna narkotika,
+psikotropika, dan bahan adiktif lainnya (NAPZA) suntik?
+4 Apakah anda sedang atau memiliki riwayat cuci
+darah/hemodialisa?
+5 Apakah anda mengidap HIV positif?
+6 Apakah ada riwayat mendapatkan pengobatan hepatitis C
+dan tidak sembuh?
+
+-- 3 of 3 --
+
