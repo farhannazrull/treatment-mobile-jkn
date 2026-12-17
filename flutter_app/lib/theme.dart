@@ -20,6 +20,9 @@ class C {
   static const n600 = Color(0xFF5C646C);
   static const n700 = Color(0xFF424950);
   static const n900 = Color(0xFF1B1F23);
+  static const divider = Color(0xFF7C94A5);
+  static const blueBorder = Color(0xFFC7E2F3);
+  static const navy = Color(0xFF0B3A5C);
 }
 
 /// Area sentuh minimum prototipe (88 dp) dan teks minimum 16 dp.

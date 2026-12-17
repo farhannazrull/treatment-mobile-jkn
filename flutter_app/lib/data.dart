@@ -134,41 +134,50 @@ const kategoriSkrining = <Kategori>[
   ]),
 ];
 
-// ---- Menu Lainnya: [grup, [[label, ikon, aksi]]] ----
-const menuLainnya = <(String, List<(String, String, String?)>)>[
-  ('Berobat dan Antrean', [
-    ('Pendaftaran Pelayanan (Antrean)', 'Antrean', 'pp'),
-    ('Info Lokasi Faskes', 'Faskes', null),
-    ('Telehealth (Konsultasi Online)', 'Telehealth', null),
-    ('Info Ketersediaan Tempat Tidur', 'TempatTidur', null),
-    ('Info Jadwal Tindakan Operasi', 'JadwalOperasi', null),
-    ('BPJS Keliling', 'BPJSKeliling', null),
+// ---- Menu Lainnya: (label, ikon, aksi, kata kunci) ----
+typedef Layanan = (String, String, String?, String);
+
+const layananTop = <Layanan>[
+  ('Pendaftaran Pelayanan', 'Antrean', 'pp', 'antrean online daftar'),
+  ('Program JKN', 'Program', null, 'info'),
+  ('Riwayat Pelayanan', 'Riwayat', null, 'info'),
+  ('Info Peserta', 'Peserta', 'ip', 'kartu'),
+  ('Telehealth', 'Telehealth', null, 'konsultasi online dokter'),
+  ('Tambah Peserta', 'PenambahanPeserta', null, 'penambahan keluarga'),
+];
+
+const layananGrup = <(String, List<Layanan>)>[
+  ('Kesehatan', [
+    ('Skrining Riwayat Kesehatan', 'Skrining', 'sk', 'riwayat'),
+    ('Bugar', 'Bugar', null, 'olahraga'),
+    ('Ketersediaan Tempat Tidur', 'TempatTidur', null, 'info ketersediaan kamar rawat inap'),
+    ('Jadwal Operasi', 'JadwalOperasi', null, 'info tindakan'),
+    ('Minum Obat', 'MinumObat', null, 'pengingat'),
   ]),
-  ('Data Peserta', [
-    ('Info Peserta', 'Peserta', 'ip'),
-    ('Penambahan Peserta', 'PenambahanPeserta', null),
-    ('Perubahan Data Peserta', 'PerubahanData', null),
-    ('Info Riwayat Pelayanan', 'Riwayat', null),
+  ('Iuran & Pembayaran', [
+    ('Info Iuran', 'Iuran', null, 'tagihan bayar'),
+    ('Cicilan (Rehab)', 'Rehab', null, 'tunggakan'),
+    ('Daftar Auto Debit', 'AutoDebit', null, 'pendaftaran bayar'),
+    ('Riwayat Pembayaran', 'RiwayatPembayaran', null, 'pembayaran iuran'),
+    ('Virtual Account', 'VirtualAccount', null, 'info bayar'),
   ]),
-  ('Kesehatan Saya', [
-    ('Skrining Riwayat Kesehatan', 'Skrining', 'sk'),
-    ('Bugar', 'Bugar', null),
-    ('Minum Obat', 'MinumObat', null),
-    ('Prolanis Muda', 'Program', null),
-    ('Tren Penyakit Daerah', 'TrenPenyakit', null),
+  ('Lainnya', [
+    ('Lokasi Faskes', 'Lokasi', null, 'info fasilitas kesehatan puskesmas rumah sakit'),
+    ('Ubah Data Peserta', 'PerubahanData', null, 'perubahan'),
+    ('Pengaduan Layanan', 'Pengaduan', null, 'jkn keluhan'),
+    ('Tren Penyakit Daerah', 'TrenPenyakit', null, ''),
+    ('BPJS Keliling', 'BPJSKeliling', null, ''),
+    ('E-Commerce', 'ECommerce', null, 'belanja'),
+    ('SOS (Darurat)', 'SOS', null, 'darurat'),
   ]),
-  ('Iuran dan Pembayaran', [
-    ('Info Iuran', 'Iuran', null),
-    ('Info Riwayat Pembayaran', 'RiwayatPembayaran', null),
-    ('Info Virtual Account', 'VirtualAccount', null),
-    ('Pendaftaran Auto Debit', 'AutoDebit', null),
-    ('Cicilan Tunggakan (REHAB)', 'Rehab', null),
-    ('E-Commerce', 'ECommerce', null),
-  ]),
-  ('Informasi dan Bantuan', [
-    ('Info Program JKN', 'Program', null),
-    ('Berita', 'Program', null),
-    ('Pengaduan Layanan JKN', 'Pengaduan', null),
-    ('SOS (Darurat)', 'SOS', null),
-  ]),
+];
+
+final semuaLayanan = <Layanan>[...layananTop, for (final g in layananGrup) ...g.$2];
+
+const beritaList = <(String, String, String)>[
+  ('assets/berita/autodebit.png', 'Autodebit Iuran JKN-KIS: Anti Ribet dan Makin Praktis', 'Iuran'),
+  ('assets/berita/rehab.png', 'Program REHAB: Bayar Tunggakan Iuran secara Bertahap', 'Iuran'),
+  ('assets/berita/janji-layanan-fktp.png', 'Janji Layanan JKN di Fasilitas Kesehatan Tingkat Pertama', 'Layanan'),
+  ('assets/berita/pandawa.png', 'Dirumah Aja dengan PANDAWA', 'Layanan'),
+  ('assets/berita/janji-layanan-fkrtl.png', 'Janji Layanan JKN di Rumah Sakit Rujukan', 'Layanan'),
 ];

@@ -17,14 +17,20 @@ Future<void> bukaPendaftaran(BuildContext context, {List<String> dari = const ['
     count: jenis.length,
     itemBuilder: (i) => [
       Row(children: [
-        Ikon(jenis[i].$3, size: 48),
+        Container(
+          width: 56, height: 56,
+          decoration: const BoxDecoration(color: C.blue50, shape: BoxShape.circle),
+          alignment: Alignment.center,
+          child: Ikon(jenis[i].$3, size: 40),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(jenis[i].$1, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+            Text(jenis[i].$1, style: T.body.copyWith(fontWeight: FontWeight.w700, fontSize: 17)),
             Text(jenis[i].$2, style: T.bodyMuted),
           ]),
         ),
+        const Icon(Icons.chevron_right, color: C.blue, size: 30),
       ]),
     ],
   );
@@ -34,6 +40,25 @@ Future<void> bukaPendaftaran(BuildContext context, {List<String> dari = const ['
   } else {
     belumTersedia(context);
   }
+}
+
+class _Bagian extends StatelessWidget {
+  final int no;
+  final String judul;
+  const _Bagian(this.no, this.judul);
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: Row(children: [
+          Container(
+            width: 32, height: 32, alignment: Alignment.center,
+            decoration: const BoxDecoration(color: C.blue, shape: BoxShape.circle),
+            child: Text('$no', style: T.label.copyWith(color: Colors.white, fontSize: 16)),
+          ),
+          const SizedBox(width: 10),
+          Text(judul, style: T.h2),
+        ]),
+      );
 }
 
 class FormAntreanPage extends StatefulWidget {
@@ -47,15 +72,15 @@ class _FormAntreanPageState extends State<FormAntreanPage> {
   int peserta = 0;
   int? poli, tanggal, jadwal;
   final keluhan = TextEditingController();
-  bool _coba = false; // sudah mencoba menyimpan → tampilkan galat
+  bool _coba = false;
 
   static const _pesertaList = [('Siti Rahayu', '0001234567890'), ('Budi Santoso', '0001234567891'), ('Rina Santoso', '0001234567892')];
 
   List<String> get _kurang => [
-        if (poli == null) 'Poli',
-        if (tanggal == null) 'Tanggal Kunjungan',
-        if (jadwal == null) 'Jadwal Tenaga Medis',
-        if (keluhan.text.trim().isEmpty) 'Keluhan',
+        if (poli == null) 'poli',
+        if (tanggal == null) 'tanggal',
+        if (jadwal == null) 'jadwal',
+        if (keluhan.text.trim().isEmpty) 'keluhan',
       ];
 
   Future<void> _pilihPeserta() async {
@@ -74,19 +99,31 @@ class _FormAntreanPageState extends State<FormAntreanPage> {
   Future<void> _pilihJadwal() async {
     final i = await showOptionSheet(
       context,
-      title: 'Jadwal Tenaga Medis',
-      subtitle: 'Pilih jadwal yang berstatus Buka.',
+      title: 'Pilih Jadwal Tenaga Medis',
       count: jadwalList.length,
       enabled: (i) => jadwalList[i].buka,
       itemBuilder: (i) {
         final j = jadwalList[i];
+        final warna = j.buka ? (j.sisa < 10 ? C.amber800 : C.green) : C.n600;
         return [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Jam praktik', style: T.bodyMuted),
+                Text(j.jam.replaceAll('–', ' – '), style: T.h2.copyWith(color: j.buka ? C.n900 : C.n600)),
+              ]),
+            ),
+            _Pil(j.buka ? 'Buka' : 'Tutup', j.buka),
+          ]),
+          const Divider(height: 20),
           Row(children: [
             Expanded(child: Text(j.dokter, style: T.body.copyWith(fontWeight: FontWeight.w700, color: j.buka ? C.n900 : C.n600))),
-            StatusBadge(j.buka ? 'Buka' : 'Tutup', ok: j.buka),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Text('Sisa kuota', style: T.bodyMuted),
+              Text('${j.sisa}', style: T.h2.copyWith(color: warna)),
+            ]),
           ]),
-          Text('Jam praktik ${j.jam}', style: T.bodyMuted),
-          Text(j.buka ? 'Sisa kuota ${j.sisa}' : 'Jadwal tutup, tidak dapat dipilih.', style: T.bodyMuted),
+          if (!j.buka) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Jadwal tutup, tidak dapat dipilih.', style: T.bodyMuted.copyWith(color: C.red, fontWeight: FontWeight.w600))),
         ];
       },
     );
@@ -100,15 +137,15 @@ class _FormAntreanPageState extends State<FormAntreanPage> {
       final j = k.first;
       await tampilDialog(
         context,
-        judul: j == 'Keluhan' ? 'Keluhan Belum Diisi' : '$j Belum Dipilih',
-        pesan: j == 'Keluhan' ? 'Tuliskan keluhan Anda agar petugas dapat membantu.' : 'Pilih "$j" sebelum menyimpan.',
+        judul: j == 'keluhan' ? 'Keluhan Belum Diisi' : '${j[0].toUpperCase()}${j.substring(1)} Belum Dipilih',
+        pesan: j == 'keluhan' ? 'Tuliskan keluhan Anda agar petugas dapat membantu.' : 'Pilih $j sebelum menyimpan.',
         aksi: [const AksiDialog('Mengerti')],
       );
       return;
     }
-    await jalankanDenganMuat(context, 'Menyimpan pendaftaran', () => Future.delayed(const Duration(milliseconds: 1500)));
+    await _dialogBerhasil();
     if (!mounted) return;
-    Navigator.pushReplacement(
+    Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => KarcisPage(
@@ -123,82 +160,186 @@ class _FormAntreanPageState extends State<FormAntreanPage> {
     );
   }
 
+  Future<void> _dialogBerhasil() async {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => PopScope(
+        canPop: false,
+        child: Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                width: 104, height: 104,
+                decoration: const BoxDecoration(color: Color(0xFFCFE6D9), shape: BoxShape.circle),
+                alignment: Alignment.center,
+                child: Container(
+                  width: 76, height: 76,
+                  decoration: const BoxDecoration(color: C.green, shape: BoxShape.circle),
+                  child: const Icon(Icons.check, color: Colors.white, size: 44),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text('Pendaftaran Berhasil', textAlign: TextAlign.center, style: T.h2),
+              const SizedBox(height: 8),
+              Text('Nomor antrean Anda sudah dibuat. Tunjukkan nomor antrean kepada petugas di loket pendaftaran.',
+                  textAlign: TextAlign.center, style: T.bodyMuted),
+              const SizedBox(height: 16),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 2500),
+                builder: (_, v, __) => ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(value: v, minHeight: 8, color: C.green, backgroundColor: C.n200),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text('Menampilkan karcis antrean…', style: T.bodyMuted),
+            ]),
+          ),
+        ),
+      ),
+    );
+    await Future.delayed(const Duration(milliseconds: 2700));
+    if (mounted) Navigator.of(context, rootNavigator: true).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final kurang = _kurang;
     return ScreenFrame(
-      title: 'Pendaftaran Pelayanan',
+      title: 'Fasilitas Kesehatan Tingkat Pertama',
       jejak: [...widget.jejakAwal, 'Jenis Antrean', 'Formulir'],
       onBack: () => Navigator.pop(context),
       footer: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (kurang.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Text('Belum diisi: ${kurang.join(', ')}', style: T.bodyMuted.copyWith(color: C.amber800, fontWeight: FontWeight.w600)),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.error_outline, color: C.red, size: 22),
+              const SizedBox(width: 8),
+              Expanded(child: Text('Belum lengkap: ${kurang.join(', ')}.', style: T.bodyMuted.copyWith(color: C.red, fontWeight: FontWeight.w700))),
+            ]),
           ),
         BigButton('Simpan', gaya: kurang.isEmpty ? Gaya.primary : Gaya.grey, onTap: _simpan),
       ]),
       children: [
-        PickField(label: 'Data Peserta', value: '${_pesertaList[peserta].$1} · ${_pesertaList[peserta].$2}', placeholder: '', onTap: _pilihPeserta),
-        const SizedBox(height: 16),
-        Text('Fasilitas Kesehatan', style: T.h2),
+        const _Bagian(1, 'Data Peserta'),
+        Text('Siapa yang membutuhkan pelayanan?', style: T.label),
         const SizedBox(height: 8),
-        const Kartu(
-          color: C.n100,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Fasilitas Kesehatan Tingkat Pertama (FKTP)', style: T.bodyMuted),
-            Text('Puskesmas Contoh', style: T.body),
-            Text('Jl. Contoh No. 1, Kota Malang', style: T.bodyMuted),
-            SizedBox(height: 6),
-            Text('Ubah FKTP lewat menu Perubahan Data Peserta.', style: T.bodyMuted),
+        _Kotak(
+          onTap: _pilihPeserta,
+          child: Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(_pesertaList[peserta].$1, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                Text(_pesertaList[peserta].$2, style: T.bodyMuted),
+              ]),
+            ),
+            const Icon(Icons.keyboard_arrow_down, color: C.n900, size: 28),
           ]),
         ),
         const SizedBox(height: 16),
-        Text('Jadwal Kunjungan', style: T.h2),
+        Text('Fasilitas Kesehatan', style: T.label),
         const SizedBox(height: 8),
-        PickField(
-          label: 'Poli (bagian layanan)',
-          value: poli == null ? null : poliList[poli!],
-          placeholder: 'Pilih poli',
+        Kartu(
+          color: C.n100,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Fasilitas Kesehatan Tingkat Pertama (FKTP)', style: T.bodyMuted),
+            Text('Puskesmas Contoh', style: T.body.copyWith(fontWeight: FontWeight.w700)),
+            const Divider(height: 20),
+            Row(children: [const Icon(Icons.location_on_outlined, size: 22, color: C.n700), const SizedBox(width: 8), Expanded(child: Text('Jl. Contoh No. 1, Kota Malang', style: T.bodyMuted.copyWith(color: C.n900)))]),
+            const SizedBox(height: 6),
+            Row(children: [const Icon(Icons.phone_outlined, size: 22, color: C.n700), const SizedBox(width: 8), Text('(0341) 000000', style: T.bodyMuted.copyWith(color: C.n900))]),
+          ]),
+        ),
+        const SizedBox(height: 8),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.info_outline, size: 22, color: C.n600),
+          const SizedBox(width: 8),
+          Expanded(child: Text('Ubah FKTP lewat menu Perubahan Data Peserta.', style: T.bodyMuted)),
+        ]),
+        const SizedBox(height: 16),
+        const _Bagian(2, 'Jadwal Kunjungan'),
+        Text('Poli (bagian layanan)', style: T.label),
+        const SizedBox(height: 8),
+        _Kotak(
           error: _coba && poli == null,
-          errorText: 'Poli belum dipilih',
           onTap: () async {
-            final i = await pilihTeks(context, 'Poli (bagian layanan)', poliList, terpilih: poli);
+            final i = await pilihTeks(context, 'Pilih Poli', poliList, terpilih: poli);
             if (i != null) setState(() => poli = i);
           },
-        ),
-        const SizedBox(height: 12),
-        PickField(
-          label: 'Tanggal Kunjungan',
-          value: tanggal == null ? null : tanggalList[tanggal!],
-          placeholder: 'Pilih tanggal',
-          error: _coba && tanggal == null,
-          errorText: 'Tanggal belum dipilih',
-          onTap: () async {
-            final i = await pilihTeks(context, 'Tanggal Kunjungan', tanggalList, terpilih: tanggal);
-            if (i != null) setState(() => tanggal = i);
-          },
-        ),
-        const SizedBox(height: 12),
-        PickField(
-          label: 'Jadwal Tenaga Medis',
-          value: jadwal == null ? null : '${jadwalList[jadwal!].dokter} · ${jadwalList[jadwal!].jam}',
-          placeholder: 'Pilih tenaga medis',
-          error: _coba && jadwal == null,
-          errorText: 'Pilih jadwal yang berstatus Buka',
-          onTap: _pilihJadwal,
+          child: Row(children: [
+            Expanded(child: Text(poli == null ? 'Pilih poli' : poliList[poli!], style: poli == null ? T.bodyMuted : T.body.copyWith(fontWeight: FontWeight.w700))),
+            const Icon(Icons.keyboard_arrow_down, color: C.n900, size: 28),
+          ]),
         ),
         const SizedBox(height: 16),
-        Text('Keluhan', style: T.h2),
+        Text('Tanggal Kunjungan', style: T.label),
         const SizedBox(height: 8),
+        Row(children: [
+          for (var k = 0; k < tanggalList.length; k++) ...[
+            if (k > 0) const SizedBox(width: 10),
+            Expanded(
+              child: Semantics(
+                button: true, selected: tanggal == k, excludeSemantics: true,
+                label: tanggalList[k],
+                child: Material(
+                  color: tanggal == k ? C.blue : Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: _coba && tanggal == null ? C.red : (tanggal == k ? C.blue : const Color(0xFF5E92BD)), width: 2)),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => setState(() => tanggal = k),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: kTap),
+                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Text(tanggalList[k].split(', ').first, style: T.btn.copyWith(color: tanggal == k ? Colors.white : C.n900)),
+                        Text(tanggalList[k].split(', ').last,
+                            style: T.bodyMuted.copyWith(fontSize: 14, color: tanggal == k ? Colors.white : C.n700)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ]),
+        const SizedBox(height: 16),
+        Text('Jadwal Tenaga Medis', style: T.label),
+        const SizedBox(height: 8),
+        _Kotak(
+          error: _coba && jadwal == null,
+          onTap: _pilihJadwal,
+          child: Row(children: [
+            Expanded(
+              child: jadwal == null
+                  ? Text('Pilih tenaga medis', style: T.bodyMuted)
+                  : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(jadwalList[jadwal!].dokter, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+                        Text('Pukul ${jadwalList[jadwal!].jam}', style: T.bodyMuted),
+                        const _Pil('Buka', true),
+                      ]),
+                    ]),
+            ),
+            const Icon(Icons.keyboard_arrow_down, color: C.n900, size: 28),
+          ]),
+        ),
+        const SizedBox(height: 16),
+        const _Bagian(3, 'Keluhan'),
         Text('Keluhan Anda', style: T.label),
         const SizedBox(height: 8),
         TextField(
           controller: keluhan,
           onChanged: (_) => setState(() {}),
           style: T.body,
-          minLines: 1,
-          maxLines: 3,
+          minLines: 2,
+          maxLines: 4,
           decoration: InputDecoration(
             hintText: 'Tuliskan keluhan Anda',
             hintStyle: T.bodyMuted,
@@ -210,18 +351,49 @@ class _FormAntreanPageState extends State<FormAntreanPage> {
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide(color: _coba && keluhan.text.trim().isEmpty ? C.red : const Color(0xFF5E92BD), width: 2),
             ),
-            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: C.blue, width: 4)),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: C.blue, width: 3)),
           ),
         ),
-        if (_coba && keluhan.text.trim().isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 6),
-            child: Text('Keluhan belum diisi', style: TextStyle(color: C.red, fontWeight: FontWeight.w600, fontSize: 16)),
-          ),
         const SizedBox(height: 12),
       ],
     );
   }
+}
+
+class _Kotak extends StatelessWidget {
+  final Widget child;
+  final VoidCallback onTap;
+  final bool error;
+  const _Kotak({required this.child, required this.onTap, this.error = false});
+  @override
+  Widget build(BuildContext context) => Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: error ? C.red : const Color(0xFF5E92BD), width: error ? 3 : 2)),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kTap),
+            child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), child: child),
+          ),
+        ),
+      );
+}
+
+class _Pil extends StatelessWidget {
+  final String t;
+  final bool ok;
+  const _Pil(this.t, this.ok);
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(color: ok ? C.green : C.red, borderRadius: BorderRadius.circular(999)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.circle, size: 8, color: Colors.white),
+          const SizedBox(width: 6),
+          Text(t, style: T.label.copyWith(color: Colors.white, fontSize: 14)),
+        ]),
+      );
 }
 
 class KarcisPage extends StatefulWidget {
@@ -242,8 +414,6 @@ class KarcisPage extends StatefulWidget {
 }
 
 class _KarcisPageState extends State<KarcisPage> {
-  bool batal = false;
-  String? alasan;
   DateTime diperbarui = DateTime.now();
 
   String _jam(DateTime t) => '${t.hour.toString().padLeft(2, '0')}.${t.minute.toString().padLeft(2, '0')}';
@@ -254,76 +424,151 @@ class _KarcisPageState extends State<KarcisPage> {
   }
 
   Future<void> _batalkan() async {
-    await tampilDialog(
-      context,
-      judul: 'Batalkan Antrean?',
-      pesan: 'Nomor antrean Anda akan dibatalkan dan tidak dapat dipakai lagi.',
-      aksi: [
-        AksiDialog('Ya, Batalkan', gaya: Gaya.danger, onTap: () async {
-          final i = await pilihTeks(context, 'Alasan membatalkan', alasanBatal, subtitle: 'Pilih salah satu alasan.');
-          if (i != null && mounted) setState(() {
-            alasan = alasanBatal[i];
-            batal = true;
-          });
-        }),
-        const AksiDialog('Kembali', gaya: Gaya.outline),
-      ],
+    String? alasan;
+    await showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => Dialog(
+          backgroundColor: Colors.white,
+          insetPadding: const EdgeInsets.all(16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Center(
+                child: Container(
+                  width: 76, height: 76,
+                  decoration: const BoxDecoration(color: C.red50, shape: BoxShape.circle),
+                  child: const Icon(Icons.error_outline, size: 40, color: C.red),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text('Batalkan Antrean?', textAlign: TextAlign.center, style: T.h2),
+              const SizedBox(height: 8),
+              Text('Antrean yang dibatalkan tidak dapat dikembalikan. Pilih alasan pembatalan terlebih dahulu.',
+                  textAlign: TextAlign.center, style: T.bodyMuted),
+              const SizedBox(height: 16),
+              Text('Alasan Pembatalan', style: T.label),
+              const SizedBox(height: 8),
+              _Kotak(
+                onTap: () async {
+                  final i = await pilihTeks(ctx, 'Pilih Alasan Pembatalan', alasanBatal, terpilih: alasan == null ? null : alasanBatal.indexOf(alasan!));
+                  if (i != null) setD(() => alasan = alasanBatal[i]);
+                },
+                child: Row(children: [
+                  Expanded(child: Text(alasan ?? 'Pilih alasan', style: alasan == null ? T.bodyMuted : T.body.copyWith(fontWeight: FontWeight.w700))),
+                  const Icon(Icons.keyboard_arrow_down, color: C.n900, size: 28),
+                ]),
+              ),
+              const SizedBox(height: 16),
+              BigButton('Ya, Batalkan', gaya: Gaya.danger, onTap: alasan == null ? null : () {
+                Navigator.pop(ctx);
+                Navigator.pop(context);
+              }),
+              const SizedBox(height: 8),
+              BigButton('Kembali', gaya: Gaya.grey, onTap: () => Navigator.pop(ctx)),
+            ]),
+          ),
+        ),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final w = widget;
-    final rows = [
-      ('Peserta', w.peserta),
-      ('Poli', w.poli),
-      ('Tenaga medis', w.jadwal.dokter),
-      ('Fasilitas kesehatan', 'Puskesmas Contoh\nJl. Contoh No. 1, Malang'),
-      ('Keluhan', w.keluhan),
-      ('Tahap layanan', batal ? 'Dibatalkan' : 'Menunggu dipanggil. Tunjukkan nomor antrean kepada petugas di loket pendaftaran.'),
+    final tahap = [
+      ('Ruang Tunggu', 'Anda sedang menunggu giliran untuk dilayani di poli.'),
+      (w.poli, 'Pemeriksaan oleh tenaga medis.'),
+      ('Selesai', 'Pelayanan kesehatan Anda telah selesai.'),
     ];
     return ScreenFrame(
-      title: batal ? 'Antrean Dibatalkan' : 'Pendaftaran Berhasil',
+      title: 'Karcis Antrean',
       jejak: [...w.jejakAwal, 'Formulir', 'Karcis Antrean'],
-      onBack: () => Navigator.of(context).popUntil((r) => r.isFirst),
-      footer: batal
-          ? BigButton('Kembali ke Beranda', onTap: () => Navigator.of(context).popUntil((r) => r.isFirst))
-          : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              BigButton('Batalkan Antrean', gaya: Gaya.dangerOutline, onTap: _batalkan),
-            ]),
+      onBack: () => Navigator.pop(context),
       children: [
-        if (!batal)
-          Text('Nomor antrean Anda sudah dibuat. Tunjukkan nomor antrean kepada petugas di loket pendaftaran.', style: T.bodyMuted)
-        else
-          Kartu(color: C.red50, border: C.red, child: Text('Antrean dibatalkan. Alasan: $alasan. Anda dapat mendaftar lagi kapan saja.', style: T.body)),
-        const SizedBox(height: 12),
         Kartu(
-          border: batal ? C.n200 : C.blue,
-          child: Column(children: [
-            Text('Nomor Antrean', style: T.label),
-            Text(batal ? 'Dibatalkan' : 'A-013',
-                style: TextStyle(fontFamily: 'Montserrat', fontSize: batal ? 28 : 48, fontWeight: FontWeight.w700, color: batal ? C.red : C.blue)),
-            const Divider(height: 24),
-            _Baris('Tanggal kunjungan', w.tanggal),
-            _Baris('Jam praktik', w.jadwal.jam),
-            _Baris('Sisa antrean', '0 orang'),
-            _Baris('Perkiraan waktu tunggu', 'Belum tersedia'),
-          ]),
-        ),
-        if (!batal) ...[
-          const SizedBox(height: 12),
-          BigButton('Klik untuk memperbarui data antrean', gaya: Gaya.outline, onTap: _perbarui),
-          const SizedBox(height: 6),
-          Center(child: Text('Terakhir diperbarui pukul ${_jam(diperbarui)}', style: T.bodyMuted)),
-        ],
-        const SizedBox(height: 16),
-        Kartu(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (final r in rows) ...[
-              Text(r.$1, style: T.bodyMuted),
-              Text(r.$2, style: T.body.copyWith(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 10),
-            ],
+          padding: const EdgeInsets.all(20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text('Nomor Antrean', textAlign: TextAlign.center, style: T.bodyMuted),
+            const Text('PU5-014', textAlign: TextAlign.center, style: TextStyle(fontFamily: 'Montserrat', fontSize: 48, fontWeight: FontWeight.w800, color: C.blue)),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: C.blue50, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.blueBorder, width: 2)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+                  Text('Tanggal kunjungan', style: T.bodyMuted.copyWith(color: C.n900)),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    decoration: BoxDecoration(color: C.blue, borderRadius: BorderRadius.circular(999)),
+                    child: Text(w.tanggal.split(', ').first, style: T.label.copyWith(color: Colors.white, fontSize: 14)),
+                  ),
+                ]),
+                Text(w.tanggal.split(', ').last, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                const Divider(height: 20),
+                Row(children: [
+                  Expanded(child: _Info('Jam praktik', w.jadwal.jam)),
+                  Expanded(child: _Info('Sisa antrean', '0 orang')),
+                ]),
+                const Divider(height: 20),
+                Row(children: [
+                  Expanded(child: Text('Perkiraan waktu tunggu', style: T.bodyMuted)),
+                  Text('Belum\ntersedia', textAlign: TextAlign.right, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                ]),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            BigButton('Klik untuk memperbarui data antrean', gaya: Gaya.outline, onTap: _perbarui),
+            const SizedBox(height: 6),
+            Center(child: Text('Terakhir diperbarui pukul ${_jam(diperbarui)}', style: T.bodyMuted)),
+            const Divider(height: 28),
+            _Info('Peserta', w.peserta),
+            const SizedBox(height: 10),
+            Row(children: [Expanded(child: _Info('Poli', w.poli)), Expanded(child: _Info('Tenaga medis', w.jadwal.dokter))]),
+            const SizedBox(height: 10),
+            Text('Fasilitas kesehatan', style: T.bodyMuted),
+            Container(
+              margin: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(color: C.n100, borderRadius: BorderRadius.circular(12)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Puskesmas Contoh', style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Row(children: [const Icon(Icons.location_on_outlined, size: 20), const SizedBox(width: 6), Text('Jl. Contoh No. 1, Malang', style: T.bodyMuted.copyWith(color: C.n900))]),
+                Row(children: [const Icon(Icons.phone_outlined, size: 20), const SizedBox(width: 6), Text('(0341) 000000', style: T.bodyMuted.copyWith(color: C.n900))]),
+              ]),
+            ),
+            const SizedBox(height: 10),
+            _Info('Keluhan', w.keluhan),
+            const Divider(height: 28),
+            Text('Tahap layanan', style: T.label.copyWith(color: C.n900)),
+            const SizedBox(height: 10),
+            for (var i = 0; i < tahap.length; i++)
+              IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Column(children: [
+                    Container(
+                      width: 32, height: 32,
+                      decoration: BoxDecoration(color: i == 0 ? C.blue : Colors.white, shape: BoxShape.circle, border: Border.all(color: i == 0 ? C.blue : C.n400, width: 2)),
+                      child: i == 0 ? const Icon(Icons.check, color: Colors.white, size: 20) : null,
+                    ),
+                    if (i < tahap.length - 1) Expanded(child: Container(width: 3, color: i == 0 ? C.blue : C.n200)),
+                  ]),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(tahap[i].$1, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                        Text(tahap[i].$2, style: T.bodyMuted),
+                      ]),
+                    ),
+                  ),
+                ]),
+              ),
+            const SizedBox(height: 4),
+            BigButton('Batalkan Antrean', gaya: Gaya.dangerOutline, leading: const Icon(Icons.cancel_outlined, color: C.red), onTap: _batalkan),
           ]),
         ),
       ],
@@ -331,16 +576,12 @@ class _KarcisPageState extends State<KarcisPage> {
   }
 }
 
-class _Baris extends StatelessWidget {
+class _Info extends StatelessWidget {
   final String a, b;
-  const _Baris(this.a, this.b);
+  const _Info(this.a, this.b);
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(a, style: T.bodyMuted)),
-          const SizedBox(width: 12),
-          Flexible(child: Text(b, textAlign: TextAlign.right, style: T.body.copyWith(fontWeight: FontWeight.w700))),
-        ]),
-      );
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(a, style: T.bodyMuted),
+        Text(b, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+      ]);
 }
